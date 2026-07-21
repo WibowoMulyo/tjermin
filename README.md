@@ -138,8 +138,20 @@ real `rating` fields; no discount or stock data is fabricated.
 
 ---
 
+## SEO & metadata
+
+Built with Next.js App Router metadata conventions:
+- Rich root metadata (title template, description, keywords, Open Graph, Twitter card, `theme-color`).
+- **Per-product** metadata via `generateMetadata` (`src/app/products/[id]/page.tsx`) — real title, description, and the product image as the OG image.
+- Auto-generated social preview (`src/app/opengraph-image.tsx`), favicon (`src/app/icon.svg`), Apple touch icon, plus `robots.txt` and `sitemap.xml` (`src/app/robots.ts`, `src/app/sitemap.ts`).
+
+Set `NEXT_PUBLIC_SITE_URL` to your deployed URL so `metadataBase` and Open Graph URLs are absolute (on Vercel it also falls back to the deployment URL automatically).
+
+---
+
 ## Deployment (Vercel)
 
 1. Push this repository to GitHub/GitLab.
 2. Import it at [vercel.com/new](https://vercel.com/new) — Vercel auto-detects Next.js; no configuration needed.
-3. Deploy. (No environment variables required.)
+3. (Optional) set `NEXT_PUBLIC_SITE_URL` to your production URL for absolute Open Graph links.
+4. Deploy.
