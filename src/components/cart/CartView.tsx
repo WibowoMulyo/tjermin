@@ -46,7 +46,7 @@ export function CartView() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px] lg:gap-8">
       <ul className="divide-y divide-neutral-200 rounded-xl border border-neutral-200">
         <AnimatePresence initial={false}>
           {items.map(({ product, quantity }) => (
@@ -68,7 +68,7 @@ export function CartView() {
                   className="object-contain"
                 />
               </div>
-              <div className="flex flex-1 flex-col">
+              <div className="flex min-w-0 flex-1 flex-col">
                 <Link
                   href={`/products/${product.id}`}
                   className="line-clamp-2 text-sm font-semibold text-navy hover:underline"

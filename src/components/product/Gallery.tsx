@@ -13,7 +13,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
     setIndex((next + images.length) % images.length);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex min-w-0 flex-col gap-4">
       <div className="group relative aspect-square overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -59,17 +59,17 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
       </div>
 
       {many && (
-        <div className="flex gap-3">
+        <div className="flex gap-2 sm:gap-3">
           {images.map((src, i) => (
             <button
               key={i}
               onClick={() => setIndex(i)}
               aria-label={`View image ${i + 1}`}
-              className={`relative aspect-square w-20 overflow-hidden rounded-lg border bg-neutral-50 p-2 transition-colors ${
+              className={`relative aspect-square min-w-0 flex-1 overflow-hidden rounded-lg border bg-neutral-50 p-2 transition-colors ${
                 i === index ? "border-navy" : "border-neutral-200 hover:border-neutral-300"
               }`}
             >
-              <Image src={src} alt="" fill sizes="80px" className="object-contain" />
+              <Image src={src} alt="" fill sizes="25vw" className="object-contain" />
             </button>
           ))}
         </div>

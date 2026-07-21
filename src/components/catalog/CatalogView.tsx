@@ -97,7 +97,7 @@ export function CatalogView() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[220px_1fr]">
       <aside className="lg:block">
         <button
           onClick={() => setMobileFilters((o) => !o)}

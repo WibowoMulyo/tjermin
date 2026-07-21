@@ -66,10 +66,10 @@ export function ProductDetailView({ id }: { id: string }) {
           </ol>
         </nav>
 
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
           <Gallery images={Array(4).fill(product.image)} alt={product.title} />
 
-          <div className="flex flex-col gap-5">
+          <div className="flex min-w-0 flex-col gap-5">
             <h1 className="text-2xl font-bold text-neutral-900 sm:text-3xl">
               {product.title}
             </h1>
