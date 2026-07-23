@@ -4,8 +4,8 @@ A modern shopping-catalog application built for the **PT Daya Rekadigital Indone
 using product data from the [Fake Store API](https://fakestoreapi.com). It focuses on performance,
 smooth micro-interactions, and a clean, scalable architecture.
 
-- **Repository:** _<add your public GitHub/GitLab link>_
-- **Live URL:** _<add your Vercel/Netlify deployment link>_
+- **Repository:** [https://github.com/WibowoMulyo/tjermin](https://github.com/WibowoMulyo/tjermin)
+- **Live URL:** [https://tjermin-marketplace.vercel.app/](https://tjermin-marketplace.vercel.app/)
 
 > The UI follows the provided designs. Product data is real Fake Store data; the
 > automotive-themed labels from the mock-ups were replaced with generic e-commerce copy. Prices are
@@ -16,6 +16,7 @@ smooth micro-interactions, and a clean, scalable architecture.
 ## Features
 
 **Core**
+
 - **Catalog page** (`/`) — product grid from `GET /products` with loading skeletons and entrance animations.
 - **Product detail** (`/products/[id]`) — gallery, specs, quantity selector, related products (`GET /products/:id`).
 - **Persistent cart** — add/update/remove; survives a full page refresh (localStorage via redux-persist).
@@ -23,6 +24,7 @@ smooth micro-interactions, and a clean, scalable architecture.
 - **Responsive** — mobile-first; works on phones and desktop (hamburger nav, mobile filter/sort panel).
 
 **Bonus**
+
 - **Persistent wishlist** — heart on cards (hover) + detail button, navbar badge, dedicated `/wishlist` page.
 - **Search** — debounced navbar search, shareable via `?q=`.
 - **Filters & sort** — category (from `GET /products/categories`), price range, sort; category is URL-driven (`?category=`).
@@ -32,14 +34,14 @@ smooth micro-interactions, and a clean, scalable architecture.
 
 ## Tech Stack
 
-| Concern | Choice | Why |
-|---|---|---|
-| Framework | **Next.js 16** (App Router, React 19) | Server/Client Components, SSR, file routing |
-| Language | **TypeScript** | Type safety across data, store, and UI |
-| Styling | **Tailwind CSS v4** | Fast, consistent, responsive utilities + design tokens |
-| Data fetching | **TanStack Query v5** | Caching, stale-while-revalidate, elegant loading/error states, SSR prefetch + hydration |
-| Global state | **Redux Toolkit + redux-persist** | Cart & wishlist state, persisted to localStorage |
-| Animation | **Framer Motion** | Page transitions, hover, feedback, staggered entrances |
+| Concern       | Choice                                | Why                                                                                     |
+| ------------- | ------------------------------------- | --------------------------------------------------------------------------------------- |
+| Framework     | **Next.js 16** (App Router, React 19) | Server/Client Components, SSR, file routing                                             |
+| Language      | **TypeScript**                        | Type safety across data, store, and UI                                                  |
+| Styling       | **Tailwind CSS v4**                   | Fast, consistent, responsive utilities + design tokens                                  |
+| Data fetching | **TanStack Query v5**                 | Caching, stale-while-revalidate, elegant loading/error states, SSR prefetch + hydration |
+| Global state  | **Redux Toolkit + redux-persist**     | Cart & wishlist state, persisted to localStorage                                        |
+| Animation     | **Framer Motion**                     | Page transitions, hover, feedback, staggered entrances                                  |
 
 ---
 
@@ -141,6 +143,7 @@ real `rating` fields; no discount or stock data is fabricated.
 ## SEO & metadata
 
 Built with Next.js App Router metadata conventions:
+
 - Rich root metadata (title template, description, keywords, Open Graph, Twitter card, `theme-color`).
 - **Per-product** metadata via `generateMetadata` (`src/app/products/[id]/page.tsx`) — real title, description, and the product image as the OG image.
 - Auto-generated social preview (`src/app/opengraph-image.tsx`), favicon (`src/app/icon.svg`), Apple touch icon, plus `robots.txt` and `sitemap.xml` (`src/app/robots.ts`, `src/app/sitemap.ts`).
